@@ -44,6 +44,7 @@ export const services = [
 
 export type Project = {
   title: string;
+  slug?: string; // set => has a /work/[slug] page
   tag: string;
   summary: string;
   problem: string;
@@ -58,6 +59,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Brhad Mrdanga: E-Commerce Platform",
+    slug: "brhad-mrdanga",
     tag: "E-Commerce · Full-Stack",
     summary: "A production book store with the full order lifecycle, from cart to delivery.",
     problem: "A publisher needed to sell books online across India, with reliable payments and shipment tracking.",
@@ -74,6 +76,7 @@ export const projects: Project[] = [
   },
   {
     title: "Exaampoint: JEE EdTech Platform",
+    slug: "exaampoint",
     tag: "EdTech · Scale",
     summary: "Online exam engine and analytics for JEE aspirants.",
     problem: "Thousands of students needed to sit timed mock tests at once without lag or lost answers.",
@@ -89,6 +92,7 @@ export const projects: Project[] = [
   },
   {
     title: "Remuna VOICE: Web + Mobile App",
+    slug: "remuna-voice",
     tag: "Web + Flutter · Firebase",
     summary: "Community management platform with a Next.js web app and a native Flutter app on one Firebase backend.",
     problem: "A devotee community ran seva, kitchen, sadhana tracking and preaching follow-up across spreadsheets and chat groups.",
@@ -104,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     title: "AI-Powered Multi-Tenant SaaS",
+    slug: "ai-saas",
     tag: "SaaS · AI",
     summary: "B2B SaaS with 12 modules and an AI assistant that cites its sources.",
     problem: "Organisations needed isolated workspaces and an assistant that answers from their own documents.",

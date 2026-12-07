@@ -1,9 +1,11 @@
 import { faqs, process } from "@/data/site";
 import SectionHeading from "./SectionHeading";
+import { Reveal } from "./Motion";
 
 export default function Process() {
   return (
     <section id="process" className="mx-auto max-w-6xl px-6 py-20">
+      <Reveal>
       <SectionHeading eyebrow="How I work" title="Simple, transparent process" />
       <div className="grid gap-6 md:grid-cols-4">
         {process.map((s) => (
@@ -24,6 +26,7 @@ export default function Process() {
           </details>
         ))}
       </div>
+      </Reveal>
     </section>
   );
 }

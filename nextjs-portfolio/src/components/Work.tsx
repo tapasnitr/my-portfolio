@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { projects, type Project } from "@/data/site";
 import SectionHeading from "./SectionHeading";
+import { Reveal, Tilt } from "./Motion";
 
 function Stack({ items }: { items: string[] }) {
   return (
@@ -53,10 +55,17 @@ function CaseStudy({ p, flip }: { p: Project; flip: boolean }) {
           </p>
         )}
         <Stack items={p.stack} />
-        <CodeLink href={p.github} />
+        <div className="flex flex-wrap items-center gap-5">
+          {p.slug && (
+            <Link href={`/work/${p.slug}`} className="mt-5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-slate-200">
+              Read case study →
+            </Link>
+          )}
+          <CodeLink href={p.github} />
+        </div>
       </div>
 
-      <div className={flip ? "md:order-1" : ""}>
+      <Tilt className={flip ? "md:order-1" : ""}>
         {p.image ? (
           <div className="overflow-hidden rounded-xl border border-white/10 shadow-2xl">
             <Image src={p.image} alt={`${p.title} screenshot`} width={1440} height={655} className="h-auto w-full" />
@@ -73,7 +82,7 @@ function CaseStudy({ p, flip }: { p: Project; flip: boolean }) {
             </div>
           </div>
         )}
-      </div>
+      </Tilt>
     </article>
   );
 }
@@ -91,7 +100,9 @@ export default function Work() {
       />
       <div className="space-y-8">
         {featured.map((p, i) => (
-          <CaseStudy key={p.title} p={p} flip={i % 2 === 1} />
+          <Reveal key={p.title}>
+            <CaseStudy p={p} flip={i % 2 === 1} />
+          </Reveal>
         ))}
       </div>
 

@@ -9,3 +9,56 @@ body {
   background: #07070c;
   color: #f1f5f9;
 }
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+
+/* 3D system view: open space for each node, glass panels so text stays readable */
+.station-gap {
+  display: none;
+}
+
+html.world .station-gap {
+  display: flex;
+  height: 75vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  padding-top: 6vh;
+  scroll-margin-top: calc(12.5vh - 5rem);
+  text-shadow: 0 2px 12px #000;
+}
+
+html.world main > section {
+  padding-block: 0;
+}
+
+html.world main > section > .reveal {
+  border: 1px solid rgb(103 232 249 / 0.18);
+  border-radius: 1.5rem;
+  background: rgb(9 11 20 / 0.86);
+  padding: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+/* the projects section animates card by card, so the section itself is the panel */
+html.world main > #work {
+  border-radius: 1.5rem;
+  background: rgb(9 11 20 / 0.92);
+  padding: 2rem;
+}
