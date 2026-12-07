@@ -22,5 +22,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "src/components/DeskScene.tsx", "src/components/Skills copy.tsx"]
+  "exclude": ["node_modules", "src/components/Skills copy.tsx"]
 }

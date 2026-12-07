@@ -1,11 +1,13 @@
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FiMail, FiPhone } from "react-icons/fi";
 import { profile } from "@/data/site";
+import { Reveal } from "./Motion";
 
 export default function Contact() {
   const subject = encodeURIComponent("Project inquiry");
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-20">
+      <Reveal>
       <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/10 to-violet-500/10 p-8 text-center md:p-14">
         <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Have a project in mind?</h2>
         <p className="mx-auto mt-4 max-w-xl text-slate-300">
@@ -47,6 +49,7 @@ export default function Contact() {
           </a>
         </p>
       </div>
+      </Reveal>
     </section>
   );
 }

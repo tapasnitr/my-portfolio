@@ -1,9 +1,11 @@
 import { achievements, education, experience } from "@/data/site";
 import SectionHeading from "./SectionHeading";
+import { Reveal } from "./Motion";
 
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-20">
+      <Reveal>
       <SectionHeading eyebrow="Background" title="Experience & credentials" />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 lg:col-span-2">
@@ -44,6 +46,7 @@ export default function About() {
           </div>
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }

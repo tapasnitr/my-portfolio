@@ -1,9 +1,11 @@
 import { services } from "@/data/site";
 import SectionHeading from "./SectionHeading";
+import { Reveal } from "./Motion";
 
 export default function Services() {
   return (
     <section id="services" className="mx-auto max-w-6xl px-6 py-20">
+      <Reveal>
       <SectionHeading
         eyebrow="What I do"
         title="Ways I can help your product"
@@ -25,6 +27,7 @@ export default function Services() {
           </div>
         ))}
       </div>
+      </Reveal>
     </section>
   );
 }
