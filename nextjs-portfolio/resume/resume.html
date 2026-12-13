@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tapas Manna – Resume</title>
+<!-- To rebuild the PDF, from this folder:
+     chrome --headless --no-pdf-header-footer --print-to-pdf=../public/Tapas_Manna_Resume.pdf resume.html -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 210mm; padding: 11mm 14mm 0; font: 9.6pt/1.42 "Segoe UI", Calibri, Arial, sans-serif; color: #1f2937; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .link { color: #4c1d95; font-weight: 600; }
+  header { border-bottom: 2.5px solid #4c1d95; padding-bottom: 7px; }
+  h1 { font-size: 24pt; line-height: 1.1; color: #111827; }
+  .role { font-size: 11.5pt; font-weight: 600; color: #4c1d95; margin-top: 1px; }
+  .contact { display: flex; flex-wrap: wrap; column-gap: 14px; margin-top: 4px; font-size: 9pt; color: #374151; }
+  .summary { margin-top: 8px; font-size: 10.2pt; }
+  h2 { margin: 9px 0 5px; font-size: 9.6pt; letter-spacing: .09em; text-transform: uppercase; color: #4c1d95; border-bottom: 1px solid #ddd6fe; padding-bottom: 2px; }
+  .offer { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .offer div { border-left: 3px solid #7c3aed; background: #f5f3ff; padding: 3px 9px 4px; font-size: 9pt; }
+  .offer b { display: block; font-size: 9.6pt; color: #111827; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h3 { font-size: 10.2pt; color: #111827; }
+  .date { font-size: 8.8pt; color: #6b7280; white-space: nowrap; }
+  .sub { font-size: 8.8pt; color: #6b7280; }
+  ul { padding-left: 14px; margin-top: 1px; }
+  li::marker { color: #7c3aed; }
+  .job + .job { margin-top: 5px; }
+  dl { display: grid; grid-template-columns: 36mm 1fr; row-gap: 1px; }
+  dt { font-weight: 600; color: #111827; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tapas Manna</h1>
+  <p class="role">Full Stack Developer: web apps, mobile apps and AI features</p>
+  <p class="contact">
+    <a href="tel:+919064814734">+91 9064814734</a>
+    <a href="mailto:tapasmannanitr@gmail.com">tapasmannanitr@gmail.com</a>
+    <span>Kolkata, India · Open to remote</span>
+    <a class="link" href="https://tapas-manna.web.app">Portfolio: tapas-manna.web.app</a>
+    <a href="https://linkedin.com/in/tapasmanna">linkedin.com/in/tapasmanna</a>
+    <a href="https://github.com/krishnastapas">github.com/krishnastapas</a>
+  </p>
+</header>
+
+<p class="summary">I build complete products, from the first screen to deployment: websites, admin dashboards, mobile apps, online payments and AI search over your own documents. <b>3.5+ years</b> of remote work in TypeScript, and an <b>M.Tech in Computer Science from NIT Rourkela</b>.</p>
+
+<h2>What I can build for you</h2>
+<div class="offer">
+  <div><b>Web apps and SaaS</b>Logins, user roles, dashboards and separate workspaces per customer.</div>
+  <div><b>Online stores and payments</b>Catalogue, cart, Razorpay checkout, order and shipment tracking.</div>
+  <div><b>Mobile apps</b>Android and iOS with Flutter, sharing data with the web app.</div>
+  <div><b>AI features</b>Question answering over your documents, with sources.</div>
+</div>
+
+<h2>Work experience</h2>
+<div class="job">
+  <div class="row"><h3>Full Stack Developer · ADS Web Solution</h3><span class="date">Feb 2023 – Present</span></div>
+  <p class="sub">Remote · Kolkata, India</p>
+  <ul>
+    <li>Led development of <b>Exaampoint</b>, a JEE exam preparation platform with performance analytics for students.</li>
+    <li>Built its <b>online exam engine</b> with real-time submission and automatic evaluation.</li>
+    <li>Added an <b>AI doubt solver</b> that answers students' questions from the study material.</li>
+    <li>Shipped production apps in TypeScript and MERN with role-based access and Razorpay payments.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="job">
+  <div class="row"><h3>Brhad Mrdanga · Online book store</h3><span class="date">Aug 2025 – Present</span></div>
+  <p class="sub">Next.js, Express, PostgreSQL, Prisma, Razorpay · Live: <a class="link" href="https://brhad-mrdanga.web.app">brhad-mrdanga.web.app</a></p>
+  <ul>
+    <li>Covers the whole order, from cart to delivery: courier assignment, shipment tracking and admin analytics.</li>
+    <li>Payment status stays correct even if the customer drops off, using verified Razorpay webhooks.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="row"><h3>Remuna VOICE · Community web and mobile app</h3><span class="date">Nov 2025 – Present</span></div>
+  <p class="sub">Next.js, Flutter, Firebase</p>
+  <ul>
+    <li>One backend for a website and a native app: duty rosters, weekly progress reports, kitchen menu and reminders.</li>
+    <li>Used by a community of 30+ members, with separate member and admin areas.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="row"><h3>AI-Powered Multi-Tenant SaaS</h3><span class="date">Sep 2026 – Present</span></div>
+  <p class="sub">Next.js, Express, MongoDB, Redis, BullMQ, Vector DB, Docker</p>
+  <ul>
+    <li>12 modules and 40+ REST APIs, with each organisation's data kept separate.</li>
+    <li>AI assistant with source citations; background job queues with retries, rate limiting and CI/CD.</li>
+  </ul>
+</div>
+
+<h2>Technical skills</h2>
+<dl>
+  <dt>Frontend and mobile</dt><dd>React, Next.js, Flutter, React Native, Tailwind CSS</dd>
+  <dt>Backend</dt><dd>Node.js, Express, REST APIs, WebSockets, BullMQ, JWT and role-based access</dd>
+  <dt>Databases</dt><dd>MongoDB, PostgreSQL, Prisma, Redis, Firestore, vector databases</dd>
+  <dt>AI</dt><dd>RAG, embeddings, prompt engineering</dd>
+  <dt>Languages, tools</dt><dd>TypeScript, JavaScript, Python, C++, SQL · Docker, GitHub Actions, Git, Linux</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="row"><span><b>M.Tech, Computer Science</b> · National Institute of Technology, Rourkela · CGPA 8.67</span><span class="date">2023 – 2025</span></div>
+<div class="row"><span><b>B.Tech, Computer Science</b> · Ideal Institute of Engineering, Kalyani · CGPA 9.36</span><span class="date">2019 – 2023</span></div>
+
+<h2>Achievements</h2>
+<ul>
+  <li>GATE 2023: All India Rank 2425 of 75,680 candidates.</li>
+  <li>Conference paper: “Enhancing COVID-19 Detection Using Deep Learning Techniques” (Dec 2024).</li>
+  <li>NPTEL Data Structures and Algorithms Using Python: Gold, 90% (Dec 2023).</li>
+</ul>
+</body>
+</html>

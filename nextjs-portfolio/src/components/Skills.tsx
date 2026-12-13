@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { projects, skillGroups } from "@/data/site";
-import SectionHeading from "./SectionHeading";
+import { skillGroups } from "@/data/site";
 import { Reveal } from "./Motion";
+import SectionHeading from "./SectionHeading";
+import UsedIn from "./UsedIn";
 
-// skill name -> name used in a project stack, where they differ
-const alias: Record<string, string> = { "Tailwind CSS": "Tailwind", "Vector DBs": "Vector DB" };
-const usedIn = (skill: string) => projects.filter((p) => p.stack.includes(alias[skill] ?? skill));
+// one colour per skill group, in the same order
+const colors = ["#e11d48", "#6366f1", "#0d9488", "#d97706", "#9333ea", "#0284c7"];
 
 export default function Skills() {
   const [picked, setPicked] = useState<string | null>(null);
@@ -16,54 +15,36 @@ export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
-      <SectionHeading eyebrow="Toolbox" title="Tech I use every day" text="Select a highlighted skill to see where I used it." />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((g) => (
-          <div key={g.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <h3 className="font-semibold">{g.name}</h3>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {g.items.map((s) => {
-                const count = usedIn(s).length;
-                return (
+        <SectionHeading eyebrow="Toolbox" title="Tech I use every day" text="Select a technology to see where I used it." />
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((g, i) => (
+            <div key={g.name} className="rounded-2xl border border-slate-900/10 dark:border-white/10 bg-white/85 dark:bg-white/5 p-5">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: colors[i % colors.length] }} />
+                {g.name}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {g.items.map((name) => (
                   <button
-                    key={s}
+                    key={name}
                     type="button"
-                    disabled={!count}
-                    aria-pressed={picked === s}
-                    onClick={() => setPicked(picked === s ? null : s)}
-                    className={`rounded-full border px-3 py-1 text-sm ${
-                      picked === s
-                        ? "border-cyan-400 bg-cyan-400/15 text-cyan-200"
-                        : count
-                          ? "border-cyan-400/30 text-slate-200 hover:bg-white/5"
-                          : "border-white/10 text-slate-400"
-                    }`}
+                    aria-pressed={picked === name}
+                    onClick={() => setPicked(picked === name ? null : name)}
+                    className="rounded-full px-3 py-1 text-sm font-semibold text-white aria-pressed:ring-4 aria-pressed:ring-amber-300"
+                    style={{ background: colors[i % colors.length] }}
                   >
-                    {s}
+                    {name}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-        {picked && (
-          <p className="mt-6 text-slate-300" role="status">
-            <span className="font-semibold">{picked}</span> is used in:{" "}
-            {usedIn(picked).map((p, i) => (
-              <span key={p.title}>
-                {i > 0 && ", "}
-                {p.slug || p.github ? (
-                  <Link href={p.slug ? `/work/${p.slug}` : p.github!} className="text-cyan-400 hover:underline">
-                    {p.title}
-                  </Link>
-                ) : (
-                  p.title
-                )}
-              </span>
-            ))}
-          </p>
-        )}
+          ))}
+        </div>
+
+        <div className="mt-4">
+          <UsedIn skill={picked} />
+        </div>
       </Reveal>
     </section>
   );

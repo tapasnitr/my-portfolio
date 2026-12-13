@@ -11,7 +11,7 @@ export type CaseStudy = {
   gallery: { src: string; caption: string }[];
   features: { who: string; items: string[] }[];
   challenges: { problem: string; solution: string }[];
-  diagram: Diagram;
+  diagram?: Diagram; // left out for company work
 };
 
 const n = (id: string, label: string, col: number, row: number, info: string) => ({ id, label, col, row, info });
@@ -19,7 +19,12 @@ const n = (id: string, label: string, col: number, row: number, info: string) =>
 export const caseStudies: Record<string, CaseStudy> = {
   "brhad-mrdanga": {
     verified: false,
-    gallery: [{ src: "/projects/brhad-home.png", caption: "Storefront home" }],
+    gallery: [
+      { src: "/projects/brhad-home.png", caption: "Storefront home" },
+      { src: "/projects/brhad-books.jpg", caption: "Catalogue with language and price filters" },
+      { src: "/projects/brhad-track.jpg", caption: "Order tracking by order number and phone" },
+      { src: "/projects/brhad-mobile.jpg", caption: "The same store on a phone" },
+    ],
     features: [
       { who: "Customers", items: ["Browse and search books", "Cart and online payment", "Wishlist", "Order tracking"] },
       { who: "Admins", items: ["Analytics dashboard", "Courier assignment", "Shipment tracking"] },
@@ -56,39 +61,47 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   exaampoint: {
     verified: false,
-    gallery: [],
+    myRole: "Full Stack Developer at ADS Web Solution. This is a company product, so only public website pages are shown.",
+    gallery: [
+      { src: "/projects/exaampoint-home.jpg", caption: "Public website: home" },
+      { src: "/projects/exaampoint-exams.jpg", caption: "Public website: exams offered" },
+      { src: "/projects/exaampoint-analysis.jpg", caption: "Public website: post-test analysis" },
+      { src: "/projects/exaampoint-mobile.jpg", caption: "Public website on a phone" },
+    ],
     features: [
       { who: "Students", items: ["Timed mock tests", "Automatic evaluation", "Performance analytics", "AI doubt solver"] },
       { who: "Platform", items: ["Role-based access", "Razorpay payments"] },
     ],
     challenges: [],
-    diagram: {
-      nodes: [
-        n("web", "React app", 0, 0, "Exam screen and analytics."),
-        n("api", "Node.js API", 1, 0, "Submission and auto-evaluation."),
-        n("redis", "Redis", 2, 0, "Fast in-memory layer."),
-        n("db", "MongoDB", 3, 0, "Tests, answers and results."),
-        n("rag", "RAG service", 2, 1, "Retrieves from embedded study material."),
-      ],
-      flows: [
-        {
-          id: "submit",
-          label: "Submit a test",
-          path: ["web", "api", "redis", "db"],
-          steps: ["Student submits", "API evaluates the answers", "Result is stored"],
-        },
-        {
-          id: "doubt",
-          label: "Ask a doubt",
-          path: ["web", "api", "rag"],
-          steps: ["Student asks a question", "Relevant study material is retrieved", "An answer is returned"],
-        },
-      ],
-    },
+  },
+  docly: {
+    verified: true,
+    gallery: [
+      { src: "/projects/docly-tasks.jpg", caption: "Task board for a project" },
+      { src: "/projects/docly-dashboard.jpg", caption: "Workspace dashboard" },
+      { src: "/projects/docly-documents.jpg", caption: "Documents processed in the background" },
+      { src: "/projects/docly-landing.jpg", caption: "Public landing page (its preview panel shows sample figures)" },
+      { src: "/projects/docly-mobile.jpg", caption: "Dashboard on a phone" },
+    ],
+    features: [
+      { who: "Teams", items: ["Workspaces and members", "Projects with a task board", "Document upload and search"] },
+      { who: "Platform", items: ["Background document processing", "Questions answered from your documents", "Role-based access"] },
+    ],
+    challenges: [],
   },
   "remuna-voice": {
     verified: false,
-    gallery: [],
+    gallery: [
+      { src: "/projects/remuna-web-sadhana.jpg", caption: "Web: weekly sadhana report (names blurred)" },
+      { src: "/projects/remuna-web-progress.jpg", caption: "Web: one member's weekly progress" },
+      { src: "/projects/remuna-web-users.jpg", caption: "Web admin: members (names and emails blurred)" },
+      { src: "/projects/remuna-app-home.jpg", caption: "App: services" },
+      { src: "/projects/remuna-app-admin.jpg", caption: "App: admin panel" },
+      { src: "/projects/remuna-app-report.jpg", caption: "App: weekly report (names blurred)" },
+      { src: "/projects/remuna-app-todo.jpg", caption: "App: daily tasks" },
+      { src: "/projects/remuna-app-notifications.jpg", caption: "App: reminder history" },
+      { src: "/projects/remuna-app-alarm.jpg", caption: "App: reading alarm (meeting link hidden)" },
+    ],
     features: [
       { who: "Members", items: ["Seva roster", "Morning program", "Sadhana cards and weekly reports", "Reminder notifications"] },
       { who: "Admins and mentors", items: ["Kitchen menu and recipes", "Preaching and mentee tracking", "Mentor remarks"] },
@@ -114,42 +127,6 @@ export const caseStudies: Record<string, CaseStudy> = {
           label: "Notification",
           path: ["db", "worker", "app"],
           steps: ["An event is recorded", "The worker prepares the message", "The phone is notified"],
-        },
-      ],
-    },
-  },
-  "ai-saas": {
-    verified: false,
-    gallery: [],
-    features: [
-      { who: "Organisations", items: ["Isolated workspaces", "4-tier role-based access", "12 product modules"] },
-      { who: "AI assistant", items: ["Answers from your documents", "Streaming responses", "Source citations"] },
-    ],
-    challenges: [
-      { problem: "Background jobs can fail.", solution: "5 BullMQ queues with retries and a dead-letter queue." },
-      { problem: "One organisation must never see another's data.", solution: "Org-level data isolation across the APIs." },
-    ],
-    diagram: {
-      nodes: [
-        n("web", "Next.js", 0, 0, "Workspace UI."),
-        n("api", "Express API", 1, 0, "40+ REST APIs, rate limited."),
-        n("db", "MongoDB", 2, 0, "Org-isolated data."),
-        n("queue", "BullMQ + Redis", 2, 1, "Retries and dead-letter queue."),
-        n("vector", "Vector DB", 3, 1, "Document embeddings."),
-        n("llm", "LLM", 1, 1, "Streams cited answers."),
-      ],
-      flows: [
-        {
-          id: "ingest",
-          label: "Upload a document",
-          path: ["web", "api", "queue", "vector"],
-          steps: ["User uploads", "A job is queued", "A worker embeds and indexes it"],
-        },
-        {
-          id: "ask",
-          label: "Ask a question",
-          path: ["web", "api", "vector", "api", "llm"],
-          steps: ["User asks", "Passages are retrieved for that organisation", "The LLM streams an answer with citations"],
         },
       ],
     },

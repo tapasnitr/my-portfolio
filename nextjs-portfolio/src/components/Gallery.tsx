@@ -14,15 +14,15 @@ export default function Gallery({ shots }: { shots: { src: string; caption: stri
           <figure key={s.src} className={shots.length === 1 ? "sm:col-span-2" : ""}>
             <button
               type="button"
-              className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10"
+              className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-900/10 dark:border-white/10"
               onClick={() => {
                 setOpen(s);
                 dialog.current?.showModal();
               }}
             >
-              <Image src={s.src} alt={s.caption} width={1440} height={900} className="h-auto w-full transition hover:scale-[1.02]" />
+              <Image src={s.src} alt={s.caption} width={1440} height={900} className="h-auto max-h-96 w-full object-contain transition hover:scale-[1.02]" />
             </button>
-            <figcaption className="mt-2 text-sm text-slate-400">{s.caption}</figcaption>
+            <figcaption className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.caption}</figcaption>
           </figure>
         ))}
       </div>

@@ -42,3 +42,7 @@ next-env.d.ts
 
 # verification builds
 /.next-check/
+
+# firebase
+.firebase/
+firebase-debug.log

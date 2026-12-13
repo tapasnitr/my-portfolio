@@ -32,12 +32,12 @@ export function DiagramSvg({ diagram, flow }: { diagram: Diagram; flow: Flow }) 
     <div>
       <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto w-full max-w-5xl" role="img" aria-label={`Architecture: ${flow.label}`}>
         {edgesOf(diagram).map(([a, b]) => (
-          <line key={a + b} x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} stroke="#ffffff22" strokeWidth={1.5} />
+          <line key={a + b} x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} stroke="var(--node-line)" strokeWidth={1.5} />
         ))}
-        <path d={path} fill="none" stroke="#22d3ee" strokeWidth={2} />
+        <path d={path} fill="none" stroke="#7c3aed" strokeWidth={2} />
         {!reduced &&
           [0, 1, 2].map((i) => (
-            <circle key={`${flow.id}-${i}`} r={5} fill="#a78bfa" opacity={0}>
+            <circle key={`${flow.id}-${i}`} r={5} fill="#2563eb" opacity={0}>
               <animateMotion dur="3s" begin={`${i}s`} repeatCount="indefinite" path={path} />
               <set attributeName="opacity" to="1" begin={`${i}s`} />
             </circle>
@@ -47,8 +47,9 @@ export function DiagramSvg({ diagram, flow }: { diagram: Diagram; flow: Flow }) 
           return (
             <g key={n.id} transform={`translate(${pos[n.id].x - 70},${pos[n.id].y - 24})`}>
               <title>{n.info}</title>
-              <rect width={140} height={48} rx={12} fill="#0d0f1a" stroke={on ? "#22d3ee" : "#ffffff2e"} />
-              <text x={70} y={29} textAnchor="middle" fontSize={14} fill={on ? "#e0f7fa" : "#94a3b8"}>
+              <rect x={5} y={6} width={140} height={48} rx={12} fill={on ? "#6d28d9" : "var(--node-line)"} />
+              <rect width={140} height={48} rx={12} fill={on ? "var(--node-on)" : "var(--node)"} stroke={on ? "#8b5cf6" : "var(--node-line)"} />
+              <text x={70} y={29} textAnchor="middle" fontSize={14} fill={on ? "var(--node-text-on)" : "var(--node-text)"}>
                 {n.label}
               </text>
             </g>
@@ -62,13 +63,13 @@ export function DiagramSvg({ diagram, flow }: { diagram: Diagram; flow: Flow }) 
 export default function FlowDiagram({ diagram }: { diagram: Diagram }) {
   const [flow, setFlow] = useState(diagram.flows[0]);
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <div className="rounded-2xl border border-slate-900/10 dark:border-white/10 bg-white/85 dark:bg-white/5 shadow-lg shadow-violet-500/10 p-5">
       <FlowPicker flows={diagram.flows} active={flow} onPick={setFlow} />
       <DiagramSvg diagram={diagram} flow={flow} />
-      <ul className="mt-4 grid gap-2 text-sm text-slate-400 sm:grid-cols-2">
+      <ul className="mt-4 grid gap-2 text-sm text-slate-600 dark:text-slate-400 sm:grid-cols-2">
         {diagram.nodes.map((n) => (
           <li key={n.id}>
-            <span className="font-medium text-slate-200">{n.label}:</span> {n.info}
+            <span className="font-medium text-slate-700 dark:text-slate-300">{n.label}:</span> {n.info}
           </li>
         ))}
       </ul>
